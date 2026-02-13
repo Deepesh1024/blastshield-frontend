@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 
 /* ─────────────── CONFIG ─────────────── */
 
-const BACKEND_URL = 'http://localhost:5000'
+const BACKEND_URL = 'http://localhost:5001'
 
 const AVATARS = {
     anushka: {
@@ -112,7 +112,7 @@ function ChatWindow({ avatar, onClose }) {
             const data = await res.json()
             setMessages(prev => [...prev, { role: 'assistant', text: data.response || data.error || 'No response.' }])
         } catch {
-            setMessages(prev => [...prev, { role: 'assistant', text: '⚠ Could not reach the chat server. Make sure the backend is running on port 5000.' }])
+            setMessages(prev => [...prev, { role: 'assistant', text: '⚠ Could not reach the chat server. Make sure the backend is running on port 5001.' }])
         } finally {
             setLoading(false)
         }
@@ -149,8 +149,8 @@ function ChatWindow({ avatar, onClose }) {
                 {messages.map((m, i) => (
                     <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                         <div className={`max-w-[85%] px-3 py-2 rounded-xl text-[12px] leading-relaxed ${m.role === 'user'
-                                ? 'bg-accent/20 text-text-primary rounded-br-sm'
-                                : 'bg-surface-light border border-border text-text-secondary rounded-bl-sm'
+                            ? 'bg-accent/20 text-text-primary rounded-br-sm'
+                            : 'bg-surface-light border border-border text-text-secondary rounded-bl-sm'
                             }`}>
                             {m.text}
                         </div>

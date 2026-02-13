@@ -2,22 +2,22 @@ import useInView from '../hooks/useInView'
 
 const reviews = [
     {
-        quote: 'Found a race condition in our checkout flow that always slipped CI. BlastShield caught it in seconds.',
+        quote: 'In e-commerce, even small checkout bugs are expensive. BlastShield flagged a race condition in our order confirmation flow that our tests never caught.',
         role: 'Senior Backend Engineer',
-        industry: 'Payments infra',
-        initials: 'RK',
+        industry: 'E-commerce Platform',
+        initials: 'AR',
     },
     {
-        quote: 'We ship 40+ PRs a day. The merge guard alone has blocked three incidents this quarter.',
-        role: 'Staff SRE',
-        industry: 'Fintech',
-        initials: 'AP',
+        quote: 'We run high-volume payment processing. It caught an unsafe retry loop that would\'ve caused duplicate transaction attempts under load.',
+        role: 'Principal Engineer',
+        industry: 'Payments Infrastructure',
+        initials: 'DK',
     },
     {
-        quote: 'The Blast Report is the single artifact I share with leadership before any release.',
-        role: 'Engineering Manager',
-        industry: 'Healthcare SaaS',
-        initials: 'MJ',
+        quote: 'We run microservices at scale. It highlighted a shared cache mutation that would\'ve caused subtle cross-request bugs.',
+        role: 'Distributed Systems Engineer',
+        industry: 'Cloud Infrastructure',
+        initials: 'NP',
     },
 ]
 
