@@ -143,7 +143,7 @@ export default function TryItLiveSection() {
         }, 400)
 
         try {
-            const res = await fetch('http://3.84.151.23/scan', {
+            const res = await fetch(`${import.meta.env.VITE_BLASTSHIELD_API_URL || 'http://3.84.151.23'}/scan`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -206,8 +206,8 @@ export default function TryItLiveSection() {
                                         key={f.path}
                                         onClick={() => setActiveFile(i)}
                                         className={`px-4 py-2.5 text-[12px] font-mono transition-colors border-b-2 ${activeFile === i
-                                                ? 'text-accent border-accent bg-[#161616]'
-                                                : 'text-text-muted border-transparent hover:text-text-secondary'
+                                            ? 'text-accent border-accent bg-[#161616]'
+                                            : 'text-text-muted border-transparent hover:text-text-secondary'
                                             }`}
                                     >
                                         {f.path.split('/').pop()}
@@ -246,8 +246,8 @@ export default function TryItLiveSection() {
                                 onClick={runScan}
                                 disabled={scanning}
                                 className={`px-8 h-12 rounded-full font-bold text-[15px] transition-all ${scanning
-                                        ? 'bg-accent/40 text-white/60 cursor-wait'
-                                        : 'bg-accent hover:bg-accent-hover text-white hover:shadow-lg hover:shadow-accent/25 hover:-translate-y-0.5'
+                                    ? 'bg-accent/40 text-white/60 cursor-wait'
+                                    : 'bg-accent hover:bg-accent-hover text-white hover:shadow-lg hover:shadow-accent/25 hover:-translate-y-0.5'
                                     }`}
                             >
                                 {scanning ? '⏳ Scanning...' : '🔍 Scan Project'}
@@ -349,8 +349,8 @@ export default function TryItLiveSection() {
                                             <div
                                                 key={issue.id || i}
                                                 className={`p-3 rounded-lg border transition-all duration-300 ${isFixed
-                                                        ? 'bg-green-500/5 border-green-500/20 opacity-60'
-                                                        : 'bg-surface-card border-border hover:border-border-light'
+                                                    ? 'bg-green-500/5 border-green-500/20 opacity-60'
+                                                    : 'bg-surface-card border-border hover:border-border-light'
                                                     }`}
                                             >
                                                 <div className="flex items-start justify-between gap-2">
