@@ -3,8 +3,8 @@ import useInView from '../hooks/useInView'
 const steps = [
     {
         num: '01',
-        title: 'Scan entire project',
-        desc: 'Senior-SRE style analysis across files and configs.',
+        title: 'Build Execution Graph',
+        desc: 'Parse the entire project into a function-level call graph with state mutation and async boundary tracking.',
         icon: (
             <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#ff5c00" strokeWidth="2">
                 <circle cx="15" cy="15" r="10" />
@@ -15,8 +15,8 @@ const steps = [
     },
     {
         num: '02',
-        title: 'Generate Blast Report',
-        desc: 'Consolidated failure map + test-impact list.',
+        title: 'Apply Deterministic Failure Rules',
+        desc: 'Run structural rules to detect race conditions, async misuse, contract violations, unsafe retries, and state corruption risks.',
         icon: (
             <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#ff5c00" strokeWidth="2">
                 <rect x="6" y="4" width="24" height="28" rx="3" />
@@ -25,16 +25,40 @@ const steps = [
                 <path d="M23.5 26l1.5 1.5 3-3" stroke="#22c55e" strokeLinecap="round" />
             </svg>
         ),
-        featured: true,
     },
     {
         num: '03',
-        title: 'Apply safe patches',
-        desc: 'Per-issue or Fix All; re-scan shows risk drop.',
+        title: 'Compute Blast Radius & Risk Score',
+        desc: 'Quantify impact based on dependency depth, shared state exposure, and test surface.',
+        icon: (
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#ff5c00" strokeWidth="2">
+                <path d="M18 2a2 2 0 0 1 2 2v4a1 1 0 0 0 1 1h4a2 2 0 0 1 2 2v4a1 1 0 0 0 1 1h4a2 2 0 0 1 2 2v4a1 1 0 0 0 1 1h4" />
+                <rect x="3" y="24" width="8" height="8" rx="1" />
+                <rect x="25" y="24" width="8" height="8" rx="1" />
+                <rect x="14" y="3" width="8" height="8" rx="1" />
+            </svg>
+        ),
+        featured: true,
+    },
+    {
+        num: '04',
+        title: 'Forecast Consequences & Draft Fixes',
+        desc: 'AI translates structural findings into clear failure scenarios and proposes minimal, safe patches.',
         icon: (
             <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#ff5c00" strokeWidth="2">
                 <path d="M8 18l8 8L28 10" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" />
                 <path d="M4 28h28" strokeLinecap="round" opacity="0.3" />
+            </svg>
+        ),
+    },
+    {
+        num: '05',
+        title: 'Enforce Safe Merge',
+        desc: 'Block high-risk changes in CI until resolved or acknowledged.',
+        icon: (
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#ff5c00" strokeWidth="2">
+                <path d="M12 22s8-4 14 0c0-9-5-16-14-16-9 0-14 7-14 16 6-4 14 0 14 0z" />
+                <path d="M12 14v4" strokeLinecap="round" />
             </svg>
         ),
     },

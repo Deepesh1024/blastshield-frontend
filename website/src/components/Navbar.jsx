@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 const NAV_LINKS = [
     { label: 'Download', href: 'https://marketplace.visualstudio.com/items?itemName=blastshield.blastshield' },
-    { label: 'Demo', href: '#demo' },
+    { label: 'Demo', href: 'https://youtu.be/jvDNXNoZN6c' },
     { label: 'GitHub', href: 'https://github.com/Deepesh1024/blastshield', badge: 'MIT' },
     { label: 'Docs', href: 'https://github.com/Deepesh1024/blastshield/blob/main/README.md' },
     { label: 'Try It Live', href: '#try' },
@@ -49,7 +49,9 @@ export default function Navbar() {
                 {/* CTA */}
                 <div className="hidden md:flex items-center gap-4">
                     <a
-                        href="#demo"
+                        href="https://youtu.be/jvDNXNoZN6c"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="px-6 py-2.5 bg-accent hover:bg-accent-hover text-white text-sm font-semibold rounded-full transition-all hover:shadow-lg hover:shadow-accent/25"
                     >
                         Watch 90-Second Demo
@@ -89,7 +91,9 @@ export default function Navbar() {
                             </a>
                         ))}
                         <a
-                            href="#demo"
+                            href="https://youtu.be/jvDNXNoZN6c"
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="mt-2 px-6 py-2.5 bg-accent text-white text-sm font-semibold rounded-full text-center"
                             onClick={() => setMenuOpen(false)}
                         >

@@ -27,7 +27,7 @@ export default function HeroSection() {
                     </h1>
 
                     <p className="mt-[26px] text-[18px] md:text-[20px] text-text-secondary leading-relaxed max-w-[540px]">
-                        BlastShield scans your project, surfaces production-impact risks, and proposes safe patches — before merge.
+                        Build freely. Deploy with full visibility.
                     </p>
 
                     {/* Micro-lines */}
@@ -49,7 +49,9 @@ export default function HeroSection() {
                             Try It Live
                         </a>
                         <a
-                            href="#demo"
+                            href="https://youtu.be/jvDNXNoZN6c"
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="inline-flex items-center px-6 h-12 border border-border-light text-text-secondary hover:text-text-primary hover:border-text-muted rounded-full transition-all text-[16px]"
                         >
                             ▶ Watch 90-Second Demo

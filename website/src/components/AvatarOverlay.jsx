@@ -4,71 +4,53 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 
 const BACKEND_URL = 'http://localhost:5001'
 
-const AVATARS = {
-    anushka: {
-        name: 'Anushka',
-        role: 'SRE & DevOps Engineer',
-        img: '/anushka-avatar.png',
-        side: 'left',
-        endpoint: '/api/chat/anushka',
-        color: '#34d399',        // emerald
-        greeting: 'Hey there! Ask me about CI/CD, infrastructure, or deployment safety.',
-    },
-    deepesh: {
-        name: 'Deepesh',
-        role: 'Developer & AI Engineer',
-        img: '/deepesh-avatar.png',
-        side: 'right',
-        endpoint: '/api/chat/deepesh',
-        color: '#ff5c00',        // accent orange
-        greeting: 'Hey! I built BlastShield\'s AI engine. Ask me anything about how it works.',
-    },
+const BLASTIE = {
+    name: 'Blastie',
+    role: 'Your Deployment Bestie',
+    img: '/blastie-avatar.png',
+    side: 'right',
+    endpoint: '/api/chat/blastie',
+    color: '#ff5c00',        // accent orange
+    greeting: "Hey! I'm Blastie — your deployment bestie 🛡️ Ask me anything about safe deployments, CI/CD, or how BlastShield works!",
 }
 
-/* welcome lines that auto-cycle above their heads on page load */
-const WELCOME_LINES = {
-    anushka: [
-        "Hey! I'm Anushka — your SRE guide. Try our live demo! 👇",
-        "I make sure nothing breaks in production. Click me to chat! 💬",
-        "Scroll down to see how we block risky PRs automatically 🛡️",
-    ],
-    deepesh: [
-        "I built BlastShield's AI engine. Click me to chat! 🧠",
-        "Fun fact — our scanner found 10 bugs in this demo code 🔍",
-        "Scroll to 'Try It Live' and scan some vulnerable code!",
-    ],
-}
+/* welcome lines that auto-cycle above the avatar on page load */
+const WELCOME_LINES = [
+    "Hey! I'm Blastie — your deployment bestie. Try our live demo! 👇",
+    "I make sure nothing breaks in production. Click me to chat! 💬",
+    "Scroll down to see how we block risky PRs automatically 🛡️",
+    "Fun fact — our scanner found 10 bugs in this demo code 🔍",
+    "Scroll to 'Try It Live' and scan some vulnerable code!",
+]
 
 /* contextual one-liners triggered by section visibility */
 const SECTION_LINES = {
-    // sectionId → { who, line }
-    hero: { who: 'deepesh', line: "This is what we built. An AI that thinks like an SRE." },
-    problem: { who: 'anushka', line: "Seen all of these in prod. Not fun. 😬" },
-    howitworks: { who: 'deepesh', line: "Three steps. That's it. Scan → Report → Patch." },
-    report: { who: 'anushka', line: "This report saved us from a 2 AM page once." },
-    github: { who: 'anushka', line: "This is my favorite part. Auto-blocked PRs. 🚫" },
-    opensource: { who: 'deepesh', line: "Fully open source. Read every line of the engine." },
-    reviews: { who: 'anushka', line: "Real feedback from engineers who use it daily." },
-    try: { who: 'deepesh', line: "Go on, click Scan — I dare you 😏" },
-    arch: { who: 'deepesh', line: "VS Code → FastAPI → AI → Patches. Clean pipeline." },
+    hero: "This is what we built. An AI that thinks like an SRE.",
+    problem: "Seen all of these in prod. Not fun. 😬",
+    howitworks: "Three steps. That's it. Scan → Report → Patch.",
+    report: "This report saved us from a 2 AM page once.",
+    github: "This is my favorite part. Auto-blocked PRs. 🚫",
+    opensource: "Fully open source. Read every line of the engine.",
+    reviews: "Real feedback from engineers who use it daily.",
+    try: "Go on, click Scan — I dare you 😏",
+    arch: "VS Code → FastAPI → AI → Patches. Clean pipeline.",
 }
 
 /* ─────────────── SPEECH BUBBLE ─────────────── */
 
-function SpeechBubble({ text, side, visible }) {
+function SpeechBubble({ text, visible }) {
     if (!visible || !text) return null
 
-    const isLeft = side === 'left'
     return (
         <div
-            className={`absolute bottom-full mb-3 ${isLeft ? 'left-0' : 'right-0'} z-50
-        animate-fade-in-up pointer-events-none max-w-[220px]`}
+            className="absolute bottom-full mb-3 right-0 z-50
+        animate-fade-in-up pointer-events-none max-w-[220px]"
         >
             <div className="relative bg-[#1a1a1a]/95 backdrop-blur-md border border-border rounded-xl px-3 py-2.5 shadow-xl">
-                <p className="text-[12px] text-text-secondary leading-snug">{text}</p>
+                <p className="text-[15px] text-text-secondary leading-snug">{text}</p>
                 {/* tail */}
-                <div className={`absolute -bottom-1.5 ${isLeft ? 'left-5' : 'right-5'}
-          w-3 h-3 bg-[#1a1a1a]/95 border-b border-r border-border rotate-45`}
+                <div className="absolute -bottom-1.5 right-5
+          w-3 h-3 bg-[#1a1a1a]/95 border-b border-r border-border rotate-45"
                 />
             </div>
         </div>
@@ -77,9 +59,9 @@ function SpeechBubble({ text, side, visible }) {
 
 /* ─────────────── CHAT WINDOW ─────────────── */
 
-function ChatWindow({ avatar, onClose }) {
+function ChatWindow({ onClose }) {
     const [messages, setMessages] = useState([
-        { role: 'assistant', text: avatar.greeting },
+        { role: 'assistant', text: BLASTIE.greeting },
     ])
     const [input, setInput] = useState('')
     const [loading, setLoading] = useState(false)
@@ -104,7 +86,7 @@ function ChatWindow({ avatar, onClose }) {
         setLoading(true)
 
         try {
-            const res = await fetch(`${BACKEND_URL}${avatar.endpoint}`, {
+            const res = await fetch(`${BACKEND_URL}${BLASTIE.endpoint}`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ message: msg, session_id: sessionId }),
@@ -118,23 +100,21 @@ function ChatWindow({ avatar, onClose }) {
         }
     }
 
-    const isLeft = avatar.side === 'left'
-
     return (
         <div
-            className={`fixed bottom-[200px] ${isLeft ? 'left-5' : 'right-5'} z-[60]
+            className="fixed bottom-[200px] right-5 z-[60]
         w-[320px] max-h-[420px] flex flex-col
         bg-[#111]/95 backdrop-blur-xl border border-border rounded-2xl shadow-2xl
-        animate-fade-in-up overflow-hidden`}
+        animate-fade-in-up overflow-hidden"
         >
             {/* header */}
             <div className="flex items-center justify-between px-4 py-3 border-b border-border"
-                style={{ borderTopColor: avatar.color }}>
+                style={{ borderTopColor: BLASTIE.color }}>
                 <div className="flex items-center gap-2.5">
-                    <img src={avatar.img} alt={avatar.name} className="w-8 h-8 rounded-full object-cover" />
+                    <img src={BLASTIE.img} alt={BLASTIE.name} className="w-8 h-8 rounded-full object-cover" />
                     <div>
-                        <p className="text-[13px] font-semibold text-text-primary">{avatar.name}</p>
-                        <p className="text-[10px] text-text-muted">{avatar.role}</p>
+                        <p className="text-[13px] font-semibold text-text-primary">{BLASTIE.name}</p>
+                        <p className="text-[10px] text-text-muted">{BLASTIE.role}</p>
                     </div>
                 </div>
                 <button onClick={onClose} className="text-text-muted hover:text-text-primary transition-colors p-1">
@@ -172,14 +152,14 @@ function ChatWindow({ avatar, onClose }) {
                     value={input}
                     onChange={e => setInput(e.target.value)}
                     onKeyDown={e => e.key === 'Enter' && send()}
-                    placeholder={`Ask ${avatar.name}...`}
+                    placeholder="Ask Blastie..."
                     className="flex-1 bg-transparent text-[12px] text-text-primary placeholder:text-text-muted outline-none"
                 />
                 <button
                     onClick={send}
                     disabled={loading || !input.trim()}
                     className="px-3 py-1.5 rounded-lg text-[11px] font-bold transition-all disabled:opacity-30"
-                    style={{ backgroundColor: avatar.color, color: '#fff' }}
+                    style={{ backgroundColor: BLASTIE.color, color: '#fff' }}
                 >
                     Send
                 </button>
@@ -191,34 +171,26 @@ function ChatWindow({ avatar, onClose }) {
 /* ─────────────── MAIN OVERLAY ─────────────── */
 
 export default function AvatarOverlay() {
-    const [bubbles, setBubbles] = useState({ anushka: '', deepesh: '' })
-    const [chatOpen, setChatOpen] = useState({ anushka: false, deepesh: false })
-    const [bubbleVisible, setBubbleVisible] = useState({ anushka: true, deepesh: true })
-    const welcomeIdx = useRef({ anushka: 0, deepesh: 0 })
+    const [bubble, setBubble] = useState('')
+    const [chatOpen, setChatOpen] = useState(false)
+    const [bubbleVisible, setBubbleVisible] = useState(true)
+    const welcomeIdx = useRef(0)
     const sectionTriggered = useRef(new Set())
 
     /* ── welcome cycle ── */
     useEffect(() => {
         // show first line immediately
-        setBubbles({
-            anushka: WELCOME_LINES.anushka[0],
-            deepesh: WELCOME_LINES.deepesh[0],
-        })
+        setBubble(WELCOME_LINES[0])
 
         const interval = setInterval(() => {
-            welcomeIdx.current.anushka = (welcomeIdx.current.anushka + 1) % WELCOME_LINES.anushka.length
-            welcomeIdx.current.deepesh = (welcomeIdx.current.deepesh + 1) % WELCOME_LINES.deepesh.length
-
-            setBubbles({
-                anushka: WELCOME_LINES.anushka[welcomeIdx.current.anushka],
-                deepesh: WELCOME_LINES.deepesh[welcomeIdx.current.deepesh],
-            })
+            welcomeIdx.current = (welcomeIdx.current + 1) % WELCOME_LINES.length
+            setBubble(WELCOME_LINES[welcomeIdx.current])
         }, 8000)
 
         // after 30s, stop welcome cycle and let section triggers take over
         const timeout = setTimeout(() => {
             clearInterval(interval)
-            setBubbleVisible({ anushka: false, deepesh: false })
+            setBubbleVisible(false)
         }, 30000)
 
         return () => { clearInterval(interval); clearTimeout(timeout) }
@@ -239,13 +211,12 @@ export default function AvatarOverlay() {
                     ([entry]) => {
                         if (entry.isIntersecting && !sectionTriggered.current.has(id)) {
                             sectionTriggered.current.add(id)
-                            const { who, line } = SECTION_LINES[id]
-                            setBubbles(prev => ({ ...prev, [who]: line }))
-                            setBubbleVisible(prev => ({ ...prev, [who]: true }))
+                            setBubble(SECTION_LINES[id])
+                            setBubbleVisible(true)
 
                             // hide after 6s
                             setTimeout(() => {
-                                setBubbleVisible(prev => ({ ...prev, [who]: false }))
+                                setBubbleVisible(false)
                             }, 6000)
                         }
                     },
@@ -262,66 +233,36 @@ export default function AvatarOverlay() {
         }
     }, [])
 
-    const toggleChat = useCallback((who) => {
+    const toggleChat = useCallback(() => {
         setChatOpen(prev => {
-            const opening = !prev[who]
-            // hide bubble when chat is open
-            if (opening) {
-                setBubbleVisible(p => ({ ...p, [who]: false }))
+            if (!prev) {
+                // opening — hide bubble
+                setBubbleVisible(false)
             }
-            return { ...prev, [who]: opening }
+            return !prev
         })
     }, [])
 
     return (
         <>
-            {/* ── Anushka (bottom-left) ── */}
-            <div className="fixed bottom-0 left-0 z-50 p-5 hidden md:block">
-                <div className="relative">
-                    <SpeechBubble
-                        text={bubbles.anushka}
-                        side="left"
-                        visible={bubbleVisible.anushka && !chatOpen.anushka}
-                    />
-                    <img
-                        src="/anushka-avatar.png"
-                        alt="Anushka — SRE & DevOps"
-                        className="w-[140px] lg:w-[160px] drop-shadow-2xl cursor-pointer
-              hover:scale-105 transition-transform duration-200"
-                        onClick={() => toggleChat('anushka')}
-                        title="Click to chat with Anushka!"
-                    />
-                </div>
-                {chatOpen.anushka && (
-                    <ChatWindow
-                        avatar={AVATARS.anushka}
-                        onClose={() => toggleChat('anushka')}
-                    />
-                )}
-            </div>
-
-            {/* ── Deepesh (bottom-right) ── */}
+            {/* ── Blastie (bottom-right) ── */}
             <div className="fixed bottom-0 right-0 z-50 p-5 hidden md:block">
                 <div className="relative">
                     <SpeechBubble
-                        text={bubbles.deepesh}
-                        side="right"
-                        visible={bubbleVisible.deepesh && !chatOpen.deepesh}
+                        text={bubble}
+                        visible={bubbleVisible && !chatOpen}
                     />
                     <img
-                        src="/deepesh-avatar.png"
-                        alt="Deepesh — Developer & AI Engineer"
-                        className="w-[140px] lg:w-[160px] drop-shadow-2xl cursor-pointer
+                        src="/blastie-avatar.png"
+                        alt="Blastie — Your Deployment Bestie"
+                        className="w-[182px] lg:w-[208px] drop-shadow-2xl cursor-pointer
               hover:scale-105 transition-transform duration-200"
-                        onClick={() => toggleChat('deepesh')}
-                        title="Click to chat with Deepesh!"
+                        onClick={toggleChat}
+                        title="Click to chat with Blastie!"
                     />
                 </div>
-                {chatOpen.deepesh && (
-                    <ChatWindow
-                        avatar={AVATARS.deepesh}
-                        onClose={() => toggleChat('deepesh')}
-                    />
+                {chatOpen && (
+                    <ChatWindow onClose={toggleChat} />
                 )}
             </div>
         </>

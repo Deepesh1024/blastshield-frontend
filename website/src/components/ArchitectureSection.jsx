@@ -1,11 +1,12 @@
 import useInView from '../hooks/useInView'
 
 const pipeline = [
-    { label: 'VS Code Extension', icon: '🧩', sub: 'Trigger scan' },
-    { label: 'FastAPI Backend', icon: '⚡', sub: 'Analysis engine' },
-    { label: 'AI Risk Engine', icon: '🧠', sub: 'Pattern detection' },
-    { label: 'Patch Generator', icon: '🔧', sub: 'Safe patches' },
-    { label: 'GitHub Action Gate', icon: '🛡️', sub: 'Merge guard' },
+    { label: 'VS Code Extension', icon: '🧩', sub: 'Local scan, instant diagnostics' },
+    { label: 'Deterministic Analysis Engine', icon: '⚙️', sub: 'AST parser, Rule engine' },
+    { label: 'Test Impact Harness', icon: '🧪', sub: 'Edge-case stress tests' },
+    { label: 'AI Explanation Layer', icon: '🧠', sub: 'Failure forecasting' },
+    { label: 'GitHub Risk Gate', icon: '🛡️', sub: 'PR scanning, Merge blocking' },
+    { label: 'Risk History Store', icon: '📊', sub: 'Logs failure patterns' },
 ]
 
 export default function ArchitectureSection() {
@@ -45,7 +46,7 @@ export default function ArchitectureSection() {
 
                 {/* Determinism note */}
                 <p className={`mt-[26px] text-center text-[14px] text-text-muted max-w-xl mx-auto transition-all duration-700 delay-300 ${inView ? 'opacity-100' : 'opacity-0'}`}>
-                    Prompt templates, JSON validators, patch safety guardrails — deterministic and reproducible.
+                    Structured rule engine, JSON schema validation, patch safety guardrails — deterministic, explainable, reproducible.
                 </p>
             </div>
         </section>
